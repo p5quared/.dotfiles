@@ -50,10 +50,17 @@ return {
 			})
 			vim.lsp.enable('rust_analyzer')
 
-			vim.lsp.config('pyright', {
-				cmd = { '/opt/homebrew/bin/pyright-langserver', '--stdio' },
+			vim.lsp.config('basedpyright', {
+				cmd = { '/opt/homebrew/bin/basedpyright-langserver', '--stdio' },
+				settings = {
+					basedpyright = {
+						analysis = {
+							typeCheckingMode = 'standard',
+						},
+					},
+				},
 			})
-			vim.lsp.enable('pyright')
+			vim.lsp.enable('basedpyright')
 
 			vim.lsp.config('gopls', {
 				cmd = { '/opt/homebrew/bin/gopls' },
