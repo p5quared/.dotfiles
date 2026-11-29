@@ -23,7 +23,17 @@ return {
 	},
 	{          -- TODO: Probably remove
 		"folke/trouble.nvim",
-		opts = {}, -- for default options, refer to the configuration section for custom setup.
+		opts = {
+			filters = {
+				public = function(item)
+					return require("config.symbol_visibility").is_public(item)
+				end,
+			},
+			modes = {
+				-- merged with Trouble's default symbol-kind filter
+				symbols = { filter = { public = true } },
+			},
+		},
 		cmd = "Trouble",
 		keys = {
 			{
