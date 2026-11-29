@@ -45,8 +45,12 @@ return {
 				end,
 			})
 
+			-- lspmux keeps rust-analyzer's index alive across nvim sessions; needs `lspmux server` running.
+			local rust_analyzer = '/opt/homebrew/bin/rust-analyzer'
 			vim.lsp.config('rust_analyzer', {
-				cmd = { '/opt/homebrew/bin/rust-analyzer' },
+				cmd = vim.fn.executable('lspmux') == 1
+					and { 'lspmux', 'client', '--server-path', rust_analyzer }
+					or { rust_analyzer },
 			})
 			vim.lsp.enable('rust_analyzer')
 
@@ -66,6 +70,11 @@ return {
 				cmd = { '/opt/homebrew/bin/gopls' },
 			})
 			vim.lsp.enable('gopls')
+
+			vim.lsp.enable('clojure_lsp')
+
+			-- TypeScript 7 native server; resolves node_modules/.bin/tsc per project
+			vim.lsp.enable('tsc')
 
 			vim.lsp.config('lua_ls', {
 				cmd = { '/opt/homebrew/bin/lua-language-server' },
