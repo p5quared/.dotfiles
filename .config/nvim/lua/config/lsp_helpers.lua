@@ -20,6 +20,8 @@ function M.setup_format_on_save(bufnr, client)
 		lua = true,
 		javascript = true,
 		typescript = true,
+		javascriptreact = true,
+		typescriptreact = true,
 		svelte = true,
 		go = true,
 		ocaml = true,
